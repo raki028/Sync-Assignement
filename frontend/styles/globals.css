@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.page.narrow {
+  width: min(720px, calc(100% - 32px));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+h1,
+h2,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.button,
+.submitButton,
+.errorBox button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: #145c54;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-weight: 700;
+}
+
+.button.secondary {
+  background: #dce8ee;
+  color: #172033;
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.submitButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.status {
+  min-height: 34px;
+  border: 1px solid #d2dde7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #526477;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.statusDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c28315;
+}
+
+.status.connected .statusDot {
+  background: #16835f;
+}
+
+.status.reconnecting .statusDot {
+  background: #c28315;
+}
+
+.notice,
+.emptyState,
+.errorBox,
+.formPanel {
+  border: 1px solid #dbe4ec;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.notice,
+.emptyState {
+  padding: 18px;
+  color: #526477;
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+}
+
+.errorBox p {
+  margin: 0;
+  color: #9b2c2c;
+}
+
+.feedList {
+  display: grid;
+  gap: 14px;
+}
+
+.feedCard {
+  border: 1px solid #dbe4ec;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.feedHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.feedHeader time {
+  flex: 0 0 auto;
+  color: #627389;
+  font-size: 0.85rem;
+}
+
+.feedCategory {
+  margin: 0;
+  color: #145c54;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.feedMessage {
+  margin: 14px 0;
+  color: #26374d;
+  line-height: 1.6;
+}
+
+.coach {
+  margin: 0;
+  color: #627389;
+  font-size: 0.92rem;
+}
+
+.formPanel {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+.formPanel label {
+  display: grid;
+  gap: 7px;
+  color: #31445b;
+  font-weight: 700;
+}
+
+.formPanel input,
+.formPanel select,
+.formPanel textarea {
+  width: 100%;
+  border: 1px solid #c9d6e2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172033;
+  padding: 11px 12px;
+  font-weight: 400;
+}
+
+.formPanel textarea {
+  resize: vertical;
+}
+
+.formPanel input:focus,
+.formPanel select:focus,
+.formPanel textarea:focus {
+  border-color: #145c54;
+  outline: 3px solid rgba(20, 92, 84, 0.15);
+}
+
+.formError,
+.formSuccess {
+  margin: 0;
+  border-radius: 8px;
+  padding: 11px 12px;
+}
+
+.formError {
+  background: #fff0f0;
+  color: #9b2c2c;
+}
+
+.formSuccess {
+  background: #eefaf4;
+  color: #126141;
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 24px, 960px);
+    padding-top: 22px;
+  }
+
+  .topbar,
+  .feedHeader,
+  .errorBox {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav {
+    justify-content: flex-start;
+  }
+
+  .feedHeader time {
+    flex: initial;
+  }
+}
